@@ -10,8 +10,8 @@
     "format": "oxfmt . --write"
   },
   "devDependencies": {
-    "oxfmt": "^0.79.0",
-    "typescript": "6.0.3",
-    "vite": "^8.3.8"
+    "oxfmt": "^0.82.0",
+    "typescript": "6.0.2",
+    "vite": "^8.4.2"
   }
 }

@@ -57,7 +57,6 @@ func SetupServer(issuer string, storage Storage, logger *slog.Logger, wrapServer
 		issuer,
 		key,
 		keyId,
-		logger,
 		extraOptions...,
 	)
 	if err != nil {
@@ -100,7 +99,6 @@ func newOP(
 	issuer string,
 	key [32]byte, // encryption key
 	keyId string,
-	logger *slog.Logger,
 	extraOptions ...op.Option,
 ) (op.OpenIDProvider, error) {
 	config := &op.Config{
@@ -135,14 +133,12 @@ func newOP(
 			UserCode:     op.UserCodeBase20,
 		},
 	}
-	handler, err := op.NewOpenIDProvider(issuer, config, storage,
+	handler, err := op.NewProvider(config, storage, op.StaticIssuer(issuer),
 		append([]op.Option{
 			//we must explicitly allow the use of the http issuer
 			op.WithAllowInsecure(),
 			// as an example on how to customize an endpoint this will change the authorization_endpoint from /authorize to /auth
 			op.WithCustomAuthEndpoint(op.NewEndpoint("auth")),
-			// Pass our logger to the OP
-			op.WithLogger(logger.WithGroup("op")),
 		}, extraOptions...)...,
 	)
 	if err != nil {

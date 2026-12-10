@@ -37,6 +37,11 @@ type StoragePebble2 struct {
 	userIdentitiesDao  *UserIdentitiesDaoPebble2
 }
 
+// SetUserinfoFromRequest implements [op.Storage].
+func (s *StoragePebble2) SetUserinfoFromRequest(ctx context.Context, userinfo *oidc.UserInfo, request op.IDTokenRequest, scopes []string) error {
+	panic("unimplemented")
+}
+
 // AuthRequestByCode implements [op.Storage].
 func (s *StoragePebble2) AuthRequestByCode(ctx context.Context, code string) (op.AuthRequest, error) {
 	codeAuth, err := s.codeAuthRequestDao.Find(daobase.IdType(code))
