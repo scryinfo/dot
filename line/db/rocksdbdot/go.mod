@@ -1,6 +1,6 @@
 module github.com/scryinfo/dot/line/db/rocksdbdot
 
-go 1.27.1
+go 1.27.5
 
 // replace github.com/scryinfo/dot => ../../../
 
