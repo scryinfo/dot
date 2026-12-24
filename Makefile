@@ -30,7 +30,9 @@ clean:
 clean_web:
 	find . -name "node_modules" -type d -prune -exec rm -rf {} +
 	find . -name "dist" -type d -prune -exec rm -rf {} +
+	find . -name "bun.lockb" -type f -exec rm -rf {} +
 build_web:
+	bun install
 	cd line/db/pebble_service/kv_ts && bun install && bun run build
 	cd line/oidcdot/oidc_ts && bun install && bun run build
 	cd line/oidcdot/oidc_web && bun install && bun run build-ssg
